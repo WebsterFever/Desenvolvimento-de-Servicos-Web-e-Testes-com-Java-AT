@@ -1,0 +1,21 @@
+name: Maven - Java 21
+on:
+  push:
+  pull_request:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+          cache-dependency-path: |
+            folha-pagamento-api/pom.xml
+            folha-pagamento-client/pom.xml
+      - name: Testar API
+        run: mvn -B clean test --file folha-pagamento-api/pom.xml
+      - name: Compilar cliente
+        run: mvn -B clean package --file folha-pagamento-client/pom.xml
