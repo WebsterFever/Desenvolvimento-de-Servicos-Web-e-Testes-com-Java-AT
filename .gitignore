@@ -1,0 +1,12 @@
+**/target/
+.idea/
+*.iml
+.classpath
+.project
+.settings/
+.env
+.env.*
+**/*serviceAccount*.json
+**/*firebase*credentials*.json
+**/*firebase*service*key*.json
+**/*firebase-adminsdk*.json
